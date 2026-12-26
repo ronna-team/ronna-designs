@@ -20,7 +20,7 @@ button:focus-visible{outline:2px solid #E10014;outline-offset:2px}
 <body>
 <div id="sv" class="row" aria-label="Xizmatlar"></div><main id="pin"></main><div id="inks" class="row" aria-label="Variantlar"></div>
 <script>
-var INKS=[{t:"Hozirgi"},{t:"1. Qalin",n:2,f:.35},{t:"2. Qalinroq",n:3,f:.55},{t:"3. Eng qalin",n:5,f:.8}];
+var INKS=[{t:"Hozirgi"},{t:"1. Mayda",n:6,f:.62,z:.55},{t:"2. Maydaroq",n:9,f:.8,z:.43},{t:"3. Eng mayda",n:12,f:1,z:.35}];
 var SV=[['ai',"Sun'iy intellekt"],['veb','Veb va mobil'],['erp','ERP va CRM'],['uiux','UI/UX dizayn'],['uy','Uy dizayni'],['integratsiya','Integratsiya'],['data',"Ma'lumotlar"],['himoya','Kiberxavfsizlik'],['devops','DevOps'],['yordam',"Qo'llab-quvvatlash"],['konsalting','Konsalting'],['marketing','Marketing']];
 var Q=new URLSearchParams(location.search),v=Q.has('v')?+Q.get('v'):2,s=Q.has('s')?+Q.get('s'):2,$=function(i){return document.getElementById(i)},api;
 function ink(i){v=i;window.RonnaInk=!i?null:INKS[i];dispatchEvent(new Event('ronna:ink'));mark($('inks'),i);keep()}
@@ -30,7 +30,7 @@ function keep(){history.replaceState(null,'','?v='+v+'&s='+s)}
 INKS.forEach(function(k,i){var b=document.createElement('button');b.textContent=k.t;b.onclick=function(){ink(i)};$('inks').append(b)});
 SV.forEach(function(k,i){var b=document.createElement('button');b.textContent=k[1];b.onclick=function(){sv(i)};$('sv').append(b)});
 ink(v);mark($('sv'),s);
-document.fonts.load('700 120px Manrope').then(function(){return import('./signs.js')}).then(function(){
+document.fonts.load('700 120px Manrope').then(function(){return import('./signs.js?v=0006c72a')}).then(function(){
  api=RonnaTimsol($('pin'),SV.map(function(k){return k[0]}),SV.map(function(k){return [k[1]]}),function(w,h){return [0,h*.01,Math.min(h/4.7,w/4.1)]});api.p(s);api.kor(true);window.ready=1});
 </script>
 </body>
