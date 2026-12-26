@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Ronna: oq ko'rinishdagi chang shakllar</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#F2F1EE;color:#0B0B0C;font:500 15px/1.3 Manrope,sans-serif}
+#pin{position:fixed;inset:0;touch-action:pan-y;cursor:grab}#pin.ush{cursor:grabbing}.tm-cv{position:absolute;inset:0;width:100%;height:100%}
+.row{position:fixed;left:0;right:0;display:flex;gap:8px;padding:0 20px;overflow-x:auto;scrollbar-width:none;z-index:2}.row::-webkit-scrollbar{display:none}
+.row>:first-child{margin-left:auto}.row>:last-child{margin-right:auto}
+#inks{bottom:22px}#sv{top:20px}
+button{flex:none;border:0;border-radius:99px;font:inherit;cursor:pointer;color:inherit;white-space:nowrap}
+#inks button{background:#fff;padding:12px 18px;font-weight:600}
+#inks button[aria-pressed=true]{background:#0B0B0C;color:#fff}
+#sv button{background:none;padding:9px 14px;color:#5A5755}#sv button[aria-pressed=true]{background:#E4E2DD;color:#0B0B0C;font-weight:600}
+button:focus-visible{outline:2px solid #E10014;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="sv" class="row" aria-label="Xizmatlar"></div><main id="pin"></main><div id="inks" class="row" aria-label="Variantlar"></div>
+<script>
+var INKS=[{t:"Hozirgi"},{t:"1. Qalin",n:2,f:.35},{t:"2. Qalinroq",n:3,f:.55},{t:"3. Eng qalin",n:5,f:.8}];
+var SV=[['ai',"Sun'iy intellekt"],['veb','Veb va mobil'],['erp','ERP va CRM'],['uiux','UI/UX dizayn'],['uy','Uy dizayni'],['integratsiya','Integratsiya'],['data',"Ma'lumotlar"],['himoya','Kiberxavfsizlik'],['devops','DevOps'],['yordam',"Qo'llab-quvvatlash"],['konsalting','Konsalting'],['marketing','Marketing']];
+var Q=new URLSearchParams(location.search),v=Q.has('v')?+Q.get('v'):2,s=Q.has('s')?+Q.get('s'):2,$=function(i){return document.getElementById(i)},api;
+function ink(i){v=i;window.RonnaInk=!i?null:INKS[i];dispatchEvent(new Event('ronna:ink'));mark($('inks'),i);keep()}
+function sv(i){var a=s,t0=performance.now();s=i;mark($('sv'),i);keep();if(!api)return;api.p(i)}
+function mark(r,i){[].forEach.call(r.children,function(b,k){b.setAttribute('aria-pressed',k===i);if(k===i)r.scrollTo({left:b.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:'smooth'})})}
+function keep(){history.replaceState(null,'','?v='+v+'&s='+s)}
+INKS.forEach(function(k,i){var b=document.createElement('button');b.textContent=k.t;b.onclick=function(){ink(i)};$('inks').append(b)});
+SV.forEach(function(k,i){var b=document.createElement('button');b.textContent=k[1];b.onclick=function(){sv(i)};$('sv').append(b)});
+ink(v);mark($('sv'),s);
+document.fonts.load('700 120px Manrope').then(function(){return import('./signs.js')}).then(function(){
+ api=RonnaTimsol($('pin'),SV.map(function(k){return k[0]}),SV.map(function(k){return [k[1]]}),function(w,h){return [0,h*.01,Math.min(h/4.7,w/4.1)]});api.p(s);api.kor(true);window.ready=1});
+</script>
+</body>
+</html>
